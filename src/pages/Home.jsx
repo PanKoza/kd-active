@@ -349,50 +349,135 @@ function ServicesSection() {
 }
 
 /* ─── PARTNERS ─── */
+const localPartners = [
+  { src: '/partner-orzel.jpg',          name: 'AS Orzeł Akademia Sportu', bg: '#fff' },
+  { src: '/partner-dzpn.jpg',           name: 'Dolnośląski Związek Piłki Nożnej', bg: '#fff' },
+  { src: '/partner-gmina.png',          name: 'Gmina Ząbkowice Śląskie', bg: '#fff' },
+  { src: '/partner-przedborowianka.jpg',name: 'LKS Przedborowianka', bg: '#0d1520' },
+  { src: '/partner-tarnovia.jpg',       name: 'Tarnovia', bg: '#fff' },
+];
+
 const brandNames = ['Keeza', 'Adidas', 'Nike', 'Puma', 'Under Armour', 'Yakimasport'];
 
 function PartnersSection() {
   return (
     <section className="section-pad" style={{ background: 'var(--color-navy)' }}>
       <div className="container">
-        <Animate animation="fadeInUp" style={{ textAlign: 'center', marginBottom: '3rem' }}>
+        <Animate animation="fadeInUp" style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
           <div className="accent-line" style={{ margin: '0 auto 1.5rem' }} />
           <h2 className="section-title">Nasi <span>partnerzy</span></h2>
+          <p style={{ color: '#94a3b8', marginTop: '0.75rem', fontSize: '0.95rem' }}>
+            Kluby i instytucje, z którymi współpracujemy
+          </p>
         </Animate>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '1.25rem' }}>
-          {brandNames.map((brand, i) => (
-            <Animate key={brand} animation="scaleIn" delay={i * 0.08}>
+        {/* Logo cards – real partner logos */}
+        <div style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'center',
+          gap: '1.25rem',
+          marginBottom: '3rem',
+        }}>
+          {localPartners.map((p, i) => (
+            <Animate key={p.name} animation="scaleIn" delay={i * 0.1}>
               <div
                 style={{
-                  padding: '1rem 2.25rem',
+                  width: '180px',
+                  height: '200px',
+                  background: p.bg,
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '12px',
+                  padding: '1.25rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.75rem',
+                  transition: 'transform 0.25s, box-shadow 0.25s, border-color 0.25s',
+                  cursor: 'default',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-6px) scale(1.03)';
+                  e.currentTarget.style.boxShadow = '0 16px 40px rgba(0,0,0,0.4)';
+                  e.currentTarget.style.borderColor = 'rgba(232,96,28,0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                  e.currentTarget.style.boxShadow = 'none';
+                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
+                }}
+              >
+                <img
+                  src={p.src}
+                  alt={p.name}
+                  loading="lazy"
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    objectFit: 'contain',
+                    objectPosition: 'center',
+                  }}
+                />
+                <span style={{
+                  fontFamily: 'Montserrat, sans-serif',
+                  fontWeight: 700,
+                  fontSize: '0.65rem',
+                  textAlign: 'center',
+                  color: p.bg === '#fff' ? '#334155' : '#94a3b8',
+                  letterSpacing: '0.03em',
+                  lineHeight: 1.4,
+                  maxWidth: '140px',
+                }}>
+                  {p.name}
+                </span>
+              </div>
+            </Animate>
+          ))}
+        </div>
+
+        {/* Brand name tags – equipment/clothing partners */}
+        <Animate animation="fadeInUp" delay={0.2}>
+          <p style={{
+            textAlign: 'center',
+            fontFamily: 'Montserrat, sans-serif', fontWeight: 700,
+            fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em',
+            color: '#475569', marginBottom: '1.25rem',
+          }}>
+            Partnerzy odzieżowi i sprzętowi
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem' }}>
+            {brandNames.map((brand, i) => (
+              <div
+                key={brand}
+                style={{
+                  padding: '0.6rem 1.5rem',
                   background: 'var(--color-navy-light)',
                   border: '1px solid rgba(255,255,255,0.07)',
-                  borderRadius: '8px',
+                  borderRadius: '6px',
                   fontFamily: 'Montserrat, sans-serif',
-                  fontWeight: 800, fontSize: '0.95rem',
-                  color: '#64748b', letterSpacing: '0.1em', textTransform: 'uppercase',
-                  transition: 'color 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s',
+                  fontWeight: 800, fontSize: '0.82rem',
+                  color: '#64748b', letterSpacing: '0.08em', textTransform: 'uppercase',
+                  transition: 'color 0.2s, border-color 0.2s, transform 0.2s',
                   cursor: 'default',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.color = '#f1f5f9';
-                  e.currentTarget.style.borderColor = 'rgba(232,96,28,0.5)';
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
+                  e.currentTarget.style.borderColor = 'rgba(232,96,28,0.4)';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.color = '#64748b';
                   e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)';
                   e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'none';
                 }}
               >
                 {brand}
               </div>
-            </Animate>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Animate>
 
         <Animate animation="fadeIn" delay={0.5} style={{ textAlign: 'center', marginTop: '2.5rem' }}>
           <Link
@@ -401,7 +486,6 @@ function PartnersSection() {
               color: 'var(--color-orange)', fontFamily: 'Montserrat, sans-serif',
               fontWeight: 700, fontSize: '0.875rem', letterSpacing: '0.05em',
               textTransform: 'uppercase', textDecoration: 'none',
-              transition: 'letter-spacing 0.2s',
             }}
           >
             Wszyscy partnerzy →
