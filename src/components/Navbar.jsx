@@ -54,15 +54,14 @@ export default function Navbar() {
         }}
       >
         {/* Logo */}
-        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
           <img
             src="/logo.png"
             alt="KD Active – Driven by Passion"
-            style={{ height: '44px', width: 'auto' }}
+            style={{ height: '54px', width: 'auto', display: 'block' }}
             onError={(e) => {
               e.target.onerror = null;
               e.target.src = '/logo.svg';
-              e.target.style.height = '40px';
             }}
           />
         </Link>

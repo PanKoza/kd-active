@@ -10,11 +10,11 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', marginBottom: '1rem' }}>
+            <Link to="/" style={{ display: 'inline-flex', textDecoration: 'none', marginBottom: '1rem' }}>
               <img
                 src="/logo.png"
                 alt="KD Active – Driven by Passion"
-                style={{ height: '48px', width: 'auto' }}
+                style={{ height: '72px', width: 'auto', display: 'block' }}
                 onError={(e) => { e.target.onerror = null; e.target.src = '/logo.svg'; }}
               />
             </Link>
