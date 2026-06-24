@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
@@ -32,28 +32,7 @@ export default function Wycena() {
 }
 
 function WycenaForm() {
-  const [form, setForm] = useState({
-    name: '', club: '', phone: '', email: '',
-    service: '', quantity: '', deadline: '', details: '',
-  });
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState('');
-
-  const handleChange = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.service) {
-      setError('Wypełnij wymagane pola: Imię, E-mail i Rodzaj usługi.');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Podaj poprawny adres e-mail.');
-      return;
-    }
-    setError('');
-    setSent(true);
-  };
+  const [state, handleSubmit] = useForm('xlgygger');
 
   const inputStyle = {
     width: '100%', background: 'var(--color-navy-light)',
@@ -63,7 +42,7 @@ function WycenaForm() {
     fontFamily: 'Inter, sans-serif',
   };
 
-  if (sent) {
+  if (state.succeeded) {
     return (
       <div style={{ background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)', borderRadius: '8px', padding: '3rem', textAlign: 'center' }}>
         <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
@@ -77,9 +56,9 @@ function WycenaForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      {error && (
+      {state.errors && state.errors.length > 0 && (
         <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '6px', padding: '0.75rem 1rem', color: '#fca5a5', fontSize: '0.875rem' }}>
-          {error}
+          Wystąpił błąd. Sprawdź formularz i spróbuj ponownie.
         </div>
       )}
 
@@ -91,23 +70,24 @@ function WycenaForm() {
           { name: 'email', label: 'E-mail *', type: 'email', placeholder: 'jan@przykład.pl' },
         ].map((f) => (
           <div key={f.name}>
-            <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+            <label htmlFor={f.name} style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
               {f.label}
             </label>
-            <input type={f.type} name={f.name} value={form[f.name]} onChange={handleChange} placeholder={f.placeholder}
+            <input id={f.name} type={f.type} name={f.name} placeholder={f.placeholder}
               style={inputStyle}
               onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
               onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
             />
+            <ValidationError prefix={f.label} field={f.name} errors={state.errors} style={{ color: '#fca5a5', fontSize: '0.8rem', marginTop: '0.25rem' }} />
           </div>
         ))}
       </div>
 
       <div>
-        <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+        <label htmlFor="service" style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
           Rodzaj usługi *
         </label>
-        <select name="service" value={form.service} onChange={handleChange}
+        <select id="service" name="service"
           style={{ ...inputStyle, cursor: 'pointer' }}
           onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
           onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
@@ -119,24 +99,25 @@ function WycenaForm() {
           <option value="oboz">Obóz / camp sportowy</option>
           <option value="inne">Inne</option>
         </select>
+        <ValidationError prefix="Rodzaj usługi" field="service" errors={state.errors} style={{ color: '#fca5a5', fontSize: '0.8rem', marginTop: '0.25rem' }} />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.25rem' }}>
         <div>
-          <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+          <label htmlFor="quantity" style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
             Szacunkowa ilość
           </label>
-          <input type="text" name="quantity" value={form.quantity} onChange={handleChange} placeholder="np. 20 kompletów"
+          <input id="quantity" type="text" name="quantity" placeholder="np. 20 kompletów"
             style={inputStyle}
             onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
             onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
           />
         </div>
         <div>
-          <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+          <label htmlFor="deadline" style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
             Preferowany termin realizacji
           </label>
-          <input type="text" name="deadline" value={form.deadline} onChange={handleChange} placeholder="np. koniec września"
+          <input id="deadline" type="text" name="deadline" placeholder="np. koniec września"
             style={inputStyle}
             onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
             onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
@@ -145,20 +126,21 @@ function WycenaForm() {
       </div>
 
       <div>
-        <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+        <label htmlFor="details" style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
           Szczegóły zamówienia
         </label>
-        <textarea name="details" value={form.details} onChange={handleChange}
+        <textarea id="details" name="details"
           placeholder="Opisz dokładnie, co potrzebujesz – kolory, wzory, logo, specjalne wymagania..."
           rows={5}
           style={{ ...inputStyle, resize: 'vertical' }}
           onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
           onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
         />
+        <ValidationError prefix="Szczegóły" field="details" errors={state.errors} style={{ color: '#fca5a5', fontSize: '0.8rem', marginTop: '0.25rem' }} />
       </div>
 
-      <button type="submit" className="btn-primary" style={{ fontSize: '1rem', padding: '1rem 2.5rem', alignSelf: 'flex-start' }}>
-        Wyślij zapytanie o wycenę
+      <button type="submit" className="btn-primary" disabled={state.submitting} style={{ fontSize: '1rem', padding: '1rem 2.5rem', alignSelf: 'flex-start', opacity: state.submitting ? 0.7 : 1, cursor: state.submitting ? 'not-allowed' : 'pointer' }}>
+        {state.submitting ? 'Wysyłanie…' : 'Wyślij zapytanie o wycenę'}
       </button>
     </form>
   );
