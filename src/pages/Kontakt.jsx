@@ -1,29 +1,8 @@
-import { useState } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import SEO from '../components/SEO';
 
 export default function Kontakt() {
-  const [form, setForm] = useState({ name: '', club: '', phone: '', email: '', message: '' });
-  const [sent, setSent] = useState(false);
-  const [error, setError] = useState('');
-
-  const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message) {
-      setError('Wypełnij wymagane pola: Imię i nazwisko, E-mail oraz Treść wiadomości.');
-      return;
-    }
-    // Basic email validation
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setError('Podaj poprawny adres e-mail.');
-      return;
-    }
-    setError('');
-    setSent(true);
-  };
+  const [state, handleSubmit] = useForm('xwvdvvvr');
 
   return (
     <>
@@ -135,7 +114,7 @@ export default function Kontakt() {
                 Formularz kontaktowy
               </h2>
 
-              {sent ? (
+              {state.succeeded ? (
                 <div style={{
                   background: 'rgba(34,197,94,0.1)', border: '1px solid rgba(34,197,94,0.3)',
                   borderRadius: '8px', padding: '2rem', textAlign: 'center',
@@ -150,9 +129,9 @@ export default function Kontakt() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  {error && (
+                  {state.errors && state.errors.length > 0 && (
                     <div style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: '6px', padding: '0.75rem 1rem', color: '#fca5a5', fontSize: '0.875rem' }}>
-                      {error}
+                      Wystąpił błąd. Sprawdź formularz i spróbuj ponownie.
                     </div>
                   )}
 
@@ -163,14 +142,13 @@ export default function Kontakt() {
                     { name: 'email', label: 'E-mail *', type: 'email', placeholder: 'jan@przykład.pl' },
                   ].map((field) => (
                     <div key={field.name}>
-                      <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+                      <label htmlFor={field.name} style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
                         {field.label}
                       </label>
                       <input
+                        id={field.name}
                         type={field.type}
                         name={field.name}
-                        value={form[field.name]}
-                        onChange={handleChange}
                         placeholder={field.placeholder}
                         style={{
                           width: '100%', background: 'var(--color-navy-light)',
@@ -181,17 +159,17 @@ export default function Kontakt() {
                         onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
                         onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
                       />
+                      <ValidationError prefix={field.label} field={field.name} errors={state.errors} style={{ color: '#fca5a5', fontSize: '0.8rem', marginTop: '0.25rem' }} />
                     </div>
                   ))}
 
                   <div>
-                    <label style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
+                    <label htmlFor="message" style={{ display: 'block', fontFamily: 'Montserrat, sans-serif', fontWeight: 600, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#cbd5e1', marginBottom: '0.5rem' }}>
                       Treść wiadomości *
                     </label>
                     <textarea
+                      id="message"
                       name="message"
-                      value={form.message}
-                      onChange={handleChange}
                       placeholder="Opisz czego szukasz lub w czym możemy pomóc..."
                       rows={5}
                       style={{
@@ -204,10 +182,11 @@ export default function Kontakt() {
                       onFocus={(e) => e.target.style.borderColor = 'var(--color-orange)'}
                       onBlur={(e) => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}
                     />
+                    <ValidationError prefix="Treść wiadomości" field="message" errors={state.errors} style={{ color: '#fca5a5', fontSize: '0.8rem', marginTop: '0.25rem' }} />
                   </div>
 
-                  <button type="submit" className="btn-primary" style={{ fontSize: '1rem', padding: '1rem 2.5rem', alignSelf: 'flex-start' }}>
-                    Wyślij wiadomość
+                  <button type="submit" className="btn-primary" disabled={state.submitting} style={{ fontSize: '1rem', padding: '1rem 2.5rem', alignSelf: 'flex-start', opacity: state.submitting ? 0.7 : 1, cursor: state.submitting ? 'not-allowed' : 'pointer' }}>
+                    {state.submitting ? 'Wysyłanie…' : 'Wyślij wiadomość'}
                   </button>
                 </form>
               )}
