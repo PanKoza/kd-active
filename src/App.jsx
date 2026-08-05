@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import ScrollProgress from './components/ScrollProgress';
+import CookieConsent from './components/CookieConsent';
 
 import Home from './pages/Home';
 import Oferta from './pages/Oferta';
@@ -37,6 +38,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <CookieConsent />
     </BrowserRouter>
   );
 }
